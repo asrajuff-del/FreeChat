@@ -21,6 +21,8 @@ public class ChatActivity extends AppCompatActivity {
     private MessageAdapter adapter;
     private ChatStorage storage;
     private String chatId;
+    private String deviceAddress;
+    private BleManager bleManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,6 +30,7 @@ public class ChatActivity extends AppCompatActivity {
         setContentView(R.layout.activity_chat);
 
         String name = getIntent().getStringExtra("name");
+        deviceAddress = getIntent().getStringExtra("address");
         if (name == null) name = "Unknown";
         chatId = name.replaceAll("[^a-zA-Z0-9]", "_");
 
@@ -57,6 +60,19 @@ public class ChatActivity extends AppCompatActivity {
         rvMessages.setAdapter(adapter);
         rvMessages.scrollToPosition(messages.size() - 1);
 
+        // BLE Manager initialize करें (Server चालू करें)
+        bleManager = new BleManager(this, null, (senderAddress, message) -> {
+            runOnUiThread(() -> {
+                String time = new SimpleDateFormat("h:mm a", Locale.getDefault()).format(new Date());
+                messages.add(new MessageAdapter.Message(message, false, time));
+                storage.saveMessage(chatId, message, false, time);
+                adapter.notifyItemInserted(messages.size() - 1);
+                rvMessages.scrollToPosition(messages.size() - 1);
+                NotificationHelper.show(ChatActivity.this, name, message);
+            });
+        });
+        bleManager.startServer();
+
         btnSend.setOnClickListener(v -> {
             String msg = etMessage.getText().toString().trim();
             if (!TextUtils.isEmpty(msg)) {
@@ -66,7 +82,18 @@ public class ChatActivity extends AppCompatActivity {
                 adapter.notifyItemInserted(messages.size() - 1);
                 rvMessages.scrollToPosition(messages.size() - 1);
                 etMessage.setText("");
+
+                // BLE से मैसेज भेजें
+                if (deviceAddress != null && !deviceAddress.isEmpty()) {
+                    bleManager.connectAndSend(deviceAddress, msg);
+                }
             }
         });
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (bleManager != null) bleManager.stopServer();
     }
 }

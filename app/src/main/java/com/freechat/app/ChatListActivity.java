@@ -46,8 +46,11 @@ public class ChatListActivity extends AppCompatActivity {
                         String item = deviceList.get(position);
                         String[] parts = item.split("\n");
                         String devName = parts.length > 0 ? parts[0] : "Unknown";
+                        String devAddress = parts.length > 1 ? parts[1] : "";
+                        if (devName.startsWith("🔵 ")) devName = devName.substring(2);
                         Intent intent = new Intent(this, ChatActivity.class);
                         intent.putExtra("name", devName);
+                        intent.putExtra("address", devAddress);
                         startActivity(intent);
                     } catch (Exception e) {}
                 });
