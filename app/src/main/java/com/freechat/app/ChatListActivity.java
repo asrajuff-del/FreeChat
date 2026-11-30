@@ -25,6 +25,7 @@ public class ChatListActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_chat_list);
+        NotificationHelper.createChannel(this);
 
         try {
             SharedPreferences prefs = getSharedPreferences("freechat", MODE_PRIVATE);
@@ -33,6 +34,8 @@ public class ChatListActivity extends AppCompatActivity {
 
             TextView tvUser = findViewById(R.id.tvUser);
             if (tvUser != null) tvUser.setText(name + " #" + uuid);
+            if (tvUser != null) tvUser.setOnClickListener(v -> startActivity(new Intent(this, ProfileActivity.class)));
+            if (tvUser != null) tvUser.setOnClickListener(v -> startActivity(new Intent(this, ProfileActivity.class)));
 
             ListView lvDevices = findViewById(R.id.lvDevices);
             adapter = new ChatAdapter(this, deviceList);
