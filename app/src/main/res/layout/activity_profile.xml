@@ -6,6 +6,17 @@
     android:gravity="center_horizontal"
     android:padding="32dp">
 
+    <TextView
+        android:id="@+id/tvBack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="←"
+        android:textColor="#FFFFFF"
+        android:textSize="28sp"
+        android:layout_gravity="start"
+        android:padding="16dp"
+        android:layout_marginTop="16dp" />
+
     <ImageView
         android:layout_width="120dp"
         android:layout_height="120dp"

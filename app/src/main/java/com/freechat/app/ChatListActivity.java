@@ -19,6 +19,8 @@ public class ChatListActivity extends AppCompatActivity {
     private static final int PERM_REQUEST = 100;
     private BleManager bleManager;
     private ArrayList<String> deviceList = new ArrayList<>();
+    private ArrayList<String> allDevices = new ArrayList<>();
+    private android.widget.EditText etSearch;
     private ChatAdapter adapter;
 
     @Override
@@ -39,6 +41,24 @@ public class ChatListActivity extends AppCompatActivity {
 
             ListView lvDevices = findViewById(R.id.lvDevices);
             adapter = new ChatAdapter(this, deviceList);
+            
+            etSearch = findViewById(R.id.etSearch);
+            if (etSearch != null) {
+                etSearch.addTextChangedListener(new android.text.TextWatcher() {
+                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
+                        deviceList.clear();
+                        String query = s.toString().toLowerCase();
+                        for (String dev : allDevices) {
+                            if (dev.toLowerCase().contains(query)) {
+                                deviceList.add(dev);
+                            }
+                        }
+                        adapter.notifyDataSetChanged();
+                    }
+                    public void afterTextChanged(android.text.Editable s) {}
+                });
+            }
             if (lvDevices != null) {
                 lvDevices.setAdapter(adapter);
                 lvDevices.setOnItemClickListener((parent, view, position, id) -> {
@@ -73,15 +93,19 @@ public class ChatListActivity extends AppCompatActivity {
             }
 
             deviceList.add("Demo User\n00:00:00:00:00:00");
+            allDevices.add("Demo User\n00:00:00:00:00:00");
             adapter.notifyDataSetChanged();
 
             bleManager = new BleManager(this, (devName, address) -> {
                 runOnUiThread(() -> {
                     try {
                         String entry = "🔵 " + devName + "\n" + address;
-                        if (!deviceList.contains(entry)) {
-                            deviceList.add(entry);
-                            adapter.notifyDataSetChanged();
+                        if (!allDevices.contains(entry)) {
+                            allDevices.add(entry);
+                            if (entry.toLowerCase().contains(etSearch.getText().toString().toLowerCase())) {
+                                deviceList.add(entry);
+                                adapter.notifyDataSetChanged();
+                            }
                         }
                     } catch (Exception e) {}
                 });

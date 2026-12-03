@@ -19,6 +19,7 @@ public class ProfileActivity extends AppCompatActivity {
         TextView tvName = findViewById(R.id.tvName);
         TextView tvUuid = findViewById(R.id.tvUuid);
         tvName.setText(name);
+        findViewById(R.id.tvBack).setOnClickListener(v -> finish());
         tvUuid.setText("ID: " + uuid);
     }
 }
