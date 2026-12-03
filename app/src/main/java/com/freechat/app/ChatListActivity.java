@@ -85,7 +85,7 @@ public class ChatListActivity extends AppCompatActivity {
                         }
                     } catch (Exception e) {}
                 });
-            });
+            }, null);
 
             requestPermissionsAndScan();
 
