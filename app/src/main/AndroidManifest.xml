@@ -23,6 +23,8 @@
     <application
         android:allowBackup="true"
         android:label="FreeChat"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:theme="@style/Theme.FreeChat"
         android:supportsRtl="true">
 

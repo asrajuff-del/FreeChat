@@ -29,9 +29,10 @@ public class ChatActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_chat);
 
-        String name = getIntent().getStringExtra("name");
+        String rawName = getIntent().getStringExtra("name");
+        final String name = (rawName != null) ? rawName : "Unknown";
         deviceAddress = getIntent().getStringExtra("address");
-        if (name == null) name = "Unknown";
+        
         chatId = name.replaceAll("[^a-zA-Z0-9]", "_");
 
         storage = new ChatStorage(this);
