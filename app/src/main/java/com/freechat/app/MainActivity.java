@@ -23,7 +23,7 @@ public class MainActivity extends AppCompatActivity {
         prefs = getSharedPreferences("freechat", MODE_PRIVATE);
         String savedName = prefs.getString("user_name", null);
 
-        // अगर यूज़र पहले से लॉगिन है, तो सीधे ChatList में भेज दें
+        // If user is already logged in, go straight to ChatList
         if (savedName != null) {
             startActivity(new Intent(this, ChatListActivity.class));
             finish();
@@ -41,26 +41,26 @@ public class MainActivity extends AppCompatActivity {
             String password = etPassword.getText().toString().trim();
 
             if (TextUtils.isEmpty(name) || TextUtils.isEmpty(password)) {
-                Toast.makeText(this, "कृपया नाम और पासवर्ड दोनों भरें!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Please enter both Name and Password!", Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            // Unique ID जनरेट करें (जैसे: raju#4821)
+            // Generate Unique ID (e.g., raju#4821)
             String cleanName = name.replaceAll("[^a-zA-Z0-9]", "");
             if (cleanName.isEmpty()) cleanName = "user";
-            int randomNum = new Random().nextInt(9000) + 1000; // 1000 से 9999
+            int randomNum = new Random().nextInt(9000) + 1000; // 1000 to 9999
             String uuid = cleanName.toLowerCase() + "#" + randomNum;
 
-            // SharedPreferences में सेव करें
+            // Save to SharedPreferences
             prefs.edit()
                 .putString("user_name", name)
-                .putString("user_password", password) // सुरक्षा के लिए बाद में इसे Hash करेंगे
+                .putString("user_password", password)
                 .putString("user_uuid", uuid)
                 .apply();
 
-            Toast.makeText(this, "अकाउंट बन गया!\nआपकी ID है: " + uuid, Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Account Created!\nYour ID: " + uuid, Toast.LENGTH_LONG).show();
 
-            // Chat List में जाएँ
+            // Navigate to Chat List
             startActivity(new Intent(this, ChatListActivity.class));
             finish();
         });
